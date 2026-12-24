@@ -10,7 +10,7 @@ Análisis en tiempo real, detección de jugadas brillantes (`!!`), barra de eval
 [![Node.js Tests](https://img.shields.io/badge/Tests-9%2F9%20Passing-2ea44f?style=for-the-badge&logo=node.js&logoColor=white)](#pruebas-automatizadas)
 [![License](https://img.shields.io/badge/License-GPL--3.0%20%2F%20BSD--2--Clause-yellow?style=for-the-badge)](#licencia-y-componentes)
 
-[Características](#-características-principales) · [Instalación](#-instalación-rápida) · [Guía de Modos](#-guía-detallada-de-modos) · [Atajos](#-atajos-de-teclado) · [Arquitectura](#-arquitectura-del-proyecto) · [Pruebas](#-pruebas-automatizadas)
+[Características](#-características-principales) · [Instalación](#-instalación-rápida) · [Guía de Modos](#-guía-detallada-de-modos) · [Atajos](#-atajos-de-teclado) · [Arquitectura](#-arquitectura-del-proyecto) · [FAQ](#-preguntas-frecuentes) · [Pruebas](#-pruebas-automatizadas)
 
 </div>
 
@@ -90,18 +90,49 @@ Análisis en tiempo real, detección de jugadas brillantes (`!!`), barra de eval
 
 ## 🗂️ Arquitectura del proyecto
 
-```text
-├── manifest.json        # Configuración Manifest V3, permisos y Side Panel
-├── background.js        # Service Worker: gestión de Offscreen Document y mensajes
-├── engine.html / .js    # Worker de Stockfish 18 WASM (MultiPV, Elo, Contempt, 960)
-├── content.js           # Inyección en Shadow DOM cerrado, flechas, radar, automove
-├── adapters.mjs         # Lectura de tableros Chess.com, Lichess y práctica local
-├── board.mjs            # Sincronización de FEN, SAN y coordenadas del tablero
-├── scope.js             # Detección de rutas y subdominios compatibles
-├── popup.html / .css / .mjs  # Interfaz del Panel Lateral, gráfica en vivo y estado
-├── practica/            # Tablero local y sala privada P2P
-└── vendor/              # chess.js 1.4.0 y Stockfish 18 WASM
+```mermaid
+flowchart LR
+    A[Panel Lateral<br/>popup.mjs] -->|Mensajes| B[Content Script<br/>content.js]
+    B -->|Lee tablero| C[Adaptadores<br/>adapters.mjs + board.mjs]
+    B -->|Solicita cálculo| D[Service Worker<br/>background.js]
+    D -->|Offscreen| E[Stockfish 18 WASM<br/>engine.js]
+    E -->|Mejores jugadas + Eval + PV| B
+    B -->|Dibuja en Shadow DOM cerrado| F[Flechas, Barra, Radar y Brillantes]
 ```
+
+```text
+├── manifest.json             # Configuración Manifest V3, permisos y Side Panel
+├── background.js             # Service Worker: gestión de Offscreen Document y mensajes
+├── engine.html / .js         # Worker de Stockfish 18 WASM (MultiPV, Elo, Contempt, 960)
+├── content.js                # Inyección en Shadow DOM cerrado, flechas, radar, automove
+├── adapters.mjs              # Lectura de tableros Chess.com, Lichess y práctica local
+├── board.mjs                 # Sincronización de FEN, SAN y coordenadas del tablero
+├── scope.js                  # Detección de rutas y subdominios compatibles
+├── popup.html / .css / .mjs  # Interfaz del Panel Lateral, gráfica en vivo y estado
+├── practica/                 # Tablero local y sala privada P2P
+└── vendor/                   # chess.js 1.4.0 y Stockfish 18 WASM
+```
+
+---
+
+## 🔒 Privacidad y aislamiento
+
+- **100% local**: Todo el análisis se realiza en tu propio equipo mediante WebAssembly.
+- **Shadow DOM cerrado**: Los elementos visuales (`SVG`, barra de evaluación, radar y badges) se montan dentro de un `ShadowRoot` en modo `closed` para mantener el DOM de la página limpio.
+
+---
+
+## ❓ Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué algunas variantes como Crazyhouse o Ajedrez a 4 muestran "Variante no compatible"?</strong></summary>
+<p>Tanto <code>chess.js</code> como <strong>Stockfish 18</strong> están diseñados exclusivamente para <strong>Ajedrez Estándar</strong> y <strong>Ajedrez 960</strong>. Otras variantes tienen reglas distintas que requieren motores especializados.</p>
+</details>
+
+<details>
+<summary><strong>¿Qué hago si actualizo la extensión y no aparecen las flechas?</strong></summary>
+<p>Ve a <code>chrome://extensions</code>, pulsa <strong>Recargar</strong> en Flechas Stockfish y luego recarga la pestaña del tablero.</p>
+</details>
 
 ---
 
