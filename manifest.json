@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Flechas Stockfish",
+  "version": "1.3.1",
+  "description": "Flechas de Stockfish para bots oficiales y tableros compatibles de practica y analisis.",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*.chess.com/*",
+    "https://*.lichess.org/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "http://[::1]/*"
+  ],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon32.png"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "board.mjs",
+        "vendor/chess.mjs",
+        "adapters.mjs"
+      ],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://lichess.org/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://[::1]/*"
+      ]
+    }
+  ]
+}

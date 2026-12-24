@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Flechas Stockfish</title><link rel="stylesheet" href="popup.css"></head><body><main>
+<p class="eyebrow">PRÁCTICA Y ANÁLISIS</p>
+<h1>Flechas Stockfish</h1>
+<div class="controls"><button type="button" id="on" disabled>Activar</button><button type="button" id="off" disabled>Desactivar</button><button type="button" id="pin" title="Mantener panel abierto">Fijar</button><button type="button" id="compact" title="Modo compacto">Compacto</button></div>
+<details class="card" open><summary class="card-title">Motor</summary>
+<label class="count" for="limit">Cantidad de flechas <select id="limit" disabled><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option></select></label>
+<label class="count" for="elo">Nivel (Elo) <select id="elo" disabled><option value="600">600</option><option value="800">800</option><option value="1000">1000</option><option value="1200">1200</option><option value="1500">1500</option><option value="1800">1800</option><option value="2200">2200</option><option value="2600">2600</option><option value="0" selected>Máximo</option></select></label>
+<label class="count" for="style">Estilo <select id="style" disabled><option value="0" selected>Equilibrado</option><option value="-20">Sólido</option><option value="40">Agresivo</option></select></label>
+<label class="count" for="book">Apertura <select id="book" disabled><option value="auto" selected>Automático</option><option value="italiana">Italiana</option><option value="espanola">Española</option><option value="siciliana">Siciliana</option><option value="francesa">Francesa</option><option value="carokann">Caro-Kann</option><option value="gambito_dama">Gambito de Dama</option><option value="londres">Sistema Londres</option><option value="india_rey">India de Rey</option></select></label>
+<label class="count" for="custombook">Línea propia <input type="text" id="custombook" placeholder="ej: e4 e5 Nf3 Nc6" disabled style="width:125px;"></label>
+</details>
+<details class="card" open><summary class="card-title">Automove</summary>
+<label class="count" for="automove">Automove <input type="checkbox" id="automove" disabled></label>
+<label class="count" for="autodelay">Tiempo automove <select id="autodelay" disabled><option value="0">0 ms</option><option value="150">150 ms</option><option value="300" selected>300 ms</option><option value="600">600 ms</option><option value="1000">1 s</option><option value="2000">2 s</option><option value="human">Humano (0.4-1.2s)</option></select></label>
+</details>
+<details class="card" open><summary class="card-title">Modos visuales</summary>
+<label class="count" for="theme">Tema <select id="theme" disabled><option value="gold" selected>Clásico Dorado</option><option value="neon">Neón Cyber</option><option value="emerald">Esmeralda</option><option value="fire">Fuego</option></select></label>
+<label class="count" for="myturn">Solo en mi turno <input type="checkbox" id="myturn" disabled></label>
+<label class="count" for="threat">Mostrar amenaza <input type="checkbox" id="threat" disabled></label>
+<label class="count" for="hunter">Cazador de Brillantes <input type="checkbox" id="hunter" disabled></label>
+<label class="count" for="radar">Radar piezas colgadas <input type="checkbox" id="radar" disabled></label>
+<label class="count" for="future">Modo Futuro (anticipar) <input type="checkbox" id="future" disabled></label>
+</details>
+<div class="eval-row"><span class="card-title" style="cursor:default">Ventaja</span><span id="evalnum" class="eval-num">0.0</span></div>
+<canvas id="evalchart" width="290" height="44" style="display:block;width:100%;margin:0 0 4px;background:#18201f;border-radius:6px;border:1px solid rgba(255,255,255,0.12);"></canvas>
+<p class="status" id="status" role="status">Comprobando la pestaña…</p>
+<a href="https://www.chess.com/play/computer" target="_blank" rel="noopener noreferrer">Abrir bots ↗</a> · <a href="https://lichess.org/analysis" target="_blank" rel="noopener noreferrer">Análisis Lichess ↗</a> · <a href="http://127.0.0.1:8721/sala.html" target="_blank" rel="noopener noreferrer">Sala ↗</a>
+</main><script src="scope.js"></script><script type="module" src="popup.mjs"></script></body></html>
