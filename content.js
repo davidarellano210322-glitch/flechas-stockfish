@@ -264,7 +264,8 @@
    reset();hideEval();status='Variante no compatible (solo Estándar y 960).';return;
   }
   const snapshot=mod.spot(mode);
-  if(!snapshot){reset();status=mode==='loopback-practice'&&location.pathname==='/sala.html'?'Esperando la autorización de ambos jugadores.':'Esperando un tablero compatible.';return;}
+  if(!snapshot){previous=null;reset();status=mode==='loopback-practice'&&location.pathname==='/sala.html'?'Esperando la autorización de ambos jugadores.':'Esperando un tablero compatible.';return;}
+  if(snapshot.history?.length===0&&previous?.history?.().length>1){previous=null;lastAutoFen='';}
   const {board,flipped,placement:fenBoard}=snapshot;
   const g=mod.position(snapshot,previous);
   if(!g){reset();status='No pude verificar la posición del tablero.';return;}
